@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Paleta institucional de ComedorApp */
+@theme {
+  --color-marca-50: #EAF1FB;
+  --color-marca-600: #2E75B6;
+  --color-marca-700: #1F4E79;
+  --color-marca-800: #163A5B;
+  --color-verde-600: #548235;
+  --color-verde-700: #3F6327;
+}
+
+/* Tamaño base de 16 px y foco visible para accesibilidad (WCAG 2.1) */
+html { font-size: 16px; }
+body { @apply bg-slate-100 text-slate-800 antialiased; font-family: Arial, Helvetica, sans-serif; }
+:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primario { @apply btn bg-marca-600 text-white hover:bg-marca-700; }
+@utility btn-verde { @apply btn bg-verde-600 text-white hover:bg-verde-700; }
+@utility btn-borde { @apply btn border-2 border-marca-600 bg-white text-marca-600 hover:bg-marca-50; }
+@utility btn-peligro { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility btn-chico { @apply rounded-lg px-3 py-2 text-sm font-bold; }
+@utility tarjeta { @apply rounded-2xl bg-white p-4 shadow-sm; }
+@utility campo { @apply mt-1 mb-3 w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-3 text-base focus:border-marca-600 focus:outline-none; }
+@utility etiqueta { @apply text-sm font-bold text-slate-700; }
+@utility insignia { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold; }
+
+@media print {
+  body { background: white; }
+}
